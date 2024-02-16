@@ -4,7 +4,7 @@ Basic unit tests can be executed via the following command:
 
 $ `make check`
 
-which executes the unit test suite on the same environment where the make command was executed and report a summary when done:
+which executes the unit test suite on the same environment where the make command was executed and reports a summary when done:
 
 ```
 PASS: deque
