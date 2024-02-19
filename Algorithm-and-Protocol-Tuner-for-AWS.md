@@ -1,4 +1,4 @@
-With the [v1.8.0-aws](https://github.com/aws/aws-ofi-nccl/releases/tag/v1.8.0-aws), a new tuner component was added to the plugin. Currently, this plugin is only built for the AWS platform.
+With the [v1.8.0-aws](https://github.com/aws/aws-ofi-nccl/releases/tag/v1.8.0-aws) release, a new tuner component was added to the plugin. Currently, this plugin is only built for the AWS platform.
 
 NCCL uses a combination of empirically derived costs for different aspects of data movement, latency/bandwidth reported by a particular network plugin, and other algorithm-specific coefficients to compute the cost of a specific algorithm/protocol combination. These costs are used to pick an algorithm and protocol at runtime based on the the size of the communicator and the specific message size of an operation. The default coefficients and empirically derived costs are not optimal for AWS's network.
 
