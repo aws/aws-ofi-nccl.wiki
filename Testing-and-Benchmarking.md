@@ -10,13 +10,16 @@ which executes the unit test suite on the same environment where the make comman
 PASS: deque
 PASS: freelist
 PASS: msgbuff
+PASS: show_tuner_decisions
 PASS: scheduler
 PASS: idpool
+PASS: ep_addr_list
+PASS: mr
 ============================================================================
 Testsuite summary for aws-ofi-nccl GitHub-dev
 ============================================================================
-# TOTAL: 5
-# PASS:  5
+# TOTAL: 8
+# PASS:  8
 # SKIP:  0
 # XFAIL: 0
 # FAIL:  0

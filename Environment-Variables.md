@@ -14,7 +14,7 @@ Various aspects of the plugin can be configured using the following variables at
       <td>0/1 (Default: 0)</td>
    </tr>
    <tr>
-      <td><code>OFI_NCCL_TCP_EXCLUDE_IF</code></td>
+      <td><code>OFI_NCCL_EXCLUDE_TCP_IF</code></td>
       <td>List of interface names to be filtered out for TCP provider. Users can specify to use a preferred libfabric provider with `FI_PROVIDER` environment variable.</td>
       <td>String</td>
       <td>Comma-separated list of interface names (Default: "lo,docker0")</td>
@@ -104,7 +104,7 @@ Various aspects of the plugin can be configured using the following variables at
       initialization fail since RDMA protocol control messages
       shall not be multiplexed.</td>
       <td>Integer</td>
-      <td>Default: 8192</td>
+      <td>Default: 256KiB</td>
    </tr>
    <tr>
       <td><code>OFI_NCCL_NET_LATENCY</code></td>
@@ -127,6 +127,81 @@ Various aspects of the plugin can be configured using the following variables at
       <td>Disable the check for required GDR support on EC2 instances. When this check
       is disabled, the plugin can be used without GDR support even on platforms
       that support GDR (P4d and later). By default, the plugin performs the check.</td>
+      <td>Boolean</td>
+      <td>0/1 (Default: 0)</td>
+   </tr>
+   <tr>
+      <td><code>MR_KEY_SIZE</code></td>
+      <td>Specify the memory registration key size in bytes when using a libfabric provider
+      that supports application-selected memory registration keys.</td>
+      <td>Integer</td>
+      <td>Default: 2</td>
+   </tr>
+   <tr>
+      <td><code>MR_CACHE_DISABLE</code></td>
+      <td>Disable the MR cache. The MR cache is used to keep track of registered memory
+      regions, so that calling regMr() on the same buffer (address and size), will quickly
+      return a previously globally registered MR on that buffer, avoiding redundant (and
+      expensive) registrations with the underlying device. Disabling the MR cache will make
+      all calls to regMR() result in a registration with the device, so it may cause a
+      significant performance degradation.</td>
+      <td>Boolean</td>
+      <td>0/1 (Default: 0)</td>
+   </tr>
+   <tr>
+      <td><code>DOMAIN_PER_THREAD</code></td>
+      <td>By default, the plugin creates one Libfabric domain per process. On AWS Tranium
+      instances, it creates one domain per thread instead. This variable can override the
+      default behavior.</td>
+      <td>Integer</td>
+      <td>default:</br>-1 (unset default): use the platform-specific configuration.
+      </br>0: Allocate one domain per process</br>1: Allocate one domain per thread
+</td>
+   </tr>
+   <tr>
+      <td><code>DISABLE_NATIVE_RDMA_CHECK</code></td>
+      <td>On AWS platforms the plugin checks for native RDMA write support when using the
+      RDMA protocol. This variable can disable this check to allow using the RDMA protocol
+      even on platforms where native RDMA write is not supported (or cannot be verified
+      to be supported).</td>
+      <td>Boolean</td>
+      <td>0/1 (Default: 0)</td>
+   </tr>
+   <tr>
+      <td><code>DISABLE_GDR_REQUIRED_CHECK</code></td>
+      <td>Disable the check for required GDR support on AWS instances. When this check is
+      disabled, the plugin can be used without GDR support even on platforms that support
+      GDR (P4d and later).</td>
+      <td>Boolean</td>
+      <td>0/1 (Default: 0)</td>
+   </tr>
+   <tr>
+      <td><code>RDMA_MIN_POSTED_BOUNCE_BUFFERS</code></td>
+      <td>Minimum bounce buffers posted per endpoint. The plugin will attempt to post more
+      bounce buffers if we dip below this threshold, allocating new bounce buffers if
+      needed.</td>
+      <td>Integer</td>
+      <td>Default: 64</td>
+   </tr>
+   <tr>
+      <td><code>RDMA_MAX_POSTED_BOUNCE_BUFFERS</code></td>
+      <td>Maximum bounce buffers posted per endpoint. The plugin will not attempt to post
+      more bounce buffers if it reaches this threshold.</td>
+      <td>Integer</td>
+      <td>Default: 128</td>
+   </tr>
+   <tr>
+      <td><code>ERRORCHECK_MUTEX</code></td>
+      <td>If non-zero, fail if a thread attempts to relock a mutex that it has already
+      locked (used for debug).</td>
+      <td>Boolean</td>
+      <td>Default:</br>1 if debugging is enabled,</br>0 otherwise</td>
+   </tr>
+   <tr>
+      <td><code>ENDPOINT_PER_COMM</code></td>
+      <td>If zero, create a Libfabric endpoint per domain, shared across all communicators.
+      If non-zero, create different endpoints for receive communicators connected to the
+      same source endpoint, while using a shared completion queue.</td>
       <td>Boolean</td>
       <td>0/1 (Default: 0)</td>
    </tr>
