@@ -24,4 +24,4 @@ hostname:46279:46348 [7] NCCL INFO Opened tuner: 'nccl_ofi_tuner'
 hostname:46279:46348 [7] NCCL INFO Using tuner plugin: 'nccl_ofi_tuner'
 ```
 
-Note: There are some known issues with NCCL (as of v2.20.3) when an external tuner is loaded and a single process is used to manage multiple GPUs. This will be addressed in a future release.
+Note: There are some known issues with NCCL (as of v2.20.3) when an external tuner is loaded and a single process is used to manage multiple GPUs. This has been resolved in newer versions of NCCL.
