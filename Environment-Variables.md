@@ -26,6 +26,12 @@ Various aspects of the plugin can be configured using the following variables at
       <td>0/1 (Default: 0)</td>
    </tr>
    <tr>
+      <td><code>OFI_NCCL_DISABLE_DMABUF</code></td>
+      <td>Disable DMABUF Support</td>
+      <td>Boolean</td>
+      <td>0/1 (Default 1)</td>
+   </tr>
+   <tr>
       <td><code>OFI_NCCL_NIC_DUP_CONNS</code></td>
       <td>Set number of NIC connections. This is used to increase hardware utilization. Applicable for P3Dn when using less number of GPUs than 8..</td>
       <td>Integer</td>
@@ -69,7 +75,7 @@ Various aspects of the plugin can be configured using the following variables at
       <td>Default: SENDRECV</td>
    </tr>
    <tr>
-      <td><code>OFI_NCCL_ROUND_ROBIN_THRESHOLD</code></td>
+      <td><code>OFI_NCCL_MIN_STRIPE_SIZE</code></td>
       <td>Adjust the maximum size of `RDMA` protocol messages that are
       assigned to multi-rail channels in round-robin mode. Messages larger
       than the threshold are multiplexed over all channels to increase
