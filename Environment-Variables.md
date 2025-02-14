@@ -1,4 +1,4 @@
-Various aspects of the plugin can be configured using the following variables at run-time.
+## Runtime Configurations
 
 <table>
    <thead>
@@ -187,6 +187,42 @@ Various aspects of the plugin can be configured using the following variables at
    </tr>
 </table>
 
-
 Note: Similar to NCCL or Libfabric, the plugin dynamically loads CUDA dependencies at runtime, specifically `libcuda.so`.  Like NCCL and
 Libfabric, the plugin does not find CUDA libraries with the `CUDA_HOME` environment variable.  `dlopen()` will use the `LD_LIBRARY_PATH` environment variable and then your system's default search path to find `libcuda.so`.  We do this to match NCCL and Libfabric behaviors so that all three components find the same CUDA installation.
+
+
+## Libfabric Runtime Configurations for EFA
+
+<table>
+   <thead>
+      <th>Parameter</th>
+      <th>Description</th>
+   </thead>
+   <tr>
+      <td><code>FI_EFA_USE_HUGE_PAGE=0</code></td>
+      <td>Set to 0 when Python's <code>os.fork()</code> causes <code>OSError:
+      Cannot allocate memory</code> errors.  Typically caused by multi-process
+      PyTorch data loaders. Disabling huge page causes minor performance hit,
+      but it's needed to prevent fork fails due to the operating system running
+      out of hugepages.</td>
+   </tr>
+   <tr>
+      <td><code>FI_EFA_FORK_SAFE=1</code></td>
+      <td>Requests Libfabric to enable
+      fork-safe support in legacy versions of the rdma-core library.  Libfabric checks
+      if additional handling is required for fork safety, and does not introduce this
+      additional overhead of setting <code>MADV_DONTFORK</code> for new versions of rdma-core (38.0
+      and later) and the Linux kernel that support copy-on-fork for pinned memory
+      (5.13 and later). These new versions are always fork-safe and additional
+      support in userspace is not required. When legacy versions of the kernel and
+      rdma-core are used, setting FI_EFA_FORK_SAFE to 1 disables the use of huge pages
+      in Libfabric.  To prevent data corruption, the EFA provider registers an atfork
+      handler which will abort the process whenever it believes rdma-core is not
+      fork-safe.  NCCL applications heavily re-use the buffers for communication and
+      thus are not sensitive to increased memory registration costs. To prevent NCCL
+      based applications from getting aborted when using fork(), plugin versions
+      newer than v1.6 explicitly enables FI_EFA_FORK_SAFE,
+      even in legacy environments where the overhead is high. Users running a
+      version older than that might want to set it to 1 in their environment</td>
+   </tr>
+</table>
