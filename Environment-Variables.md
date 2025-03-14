@@ -97,9 +97,9 @@
    <tr>
       <td><code>OFI_NCCL_EAGER_MAX_SIZE</code></td>
       <td>Eager message size limit when using RDMA protocol. Message sizes greater than
-      this limit will always be sent using RDMA write instead of eagerly.</td>
+      this limit will always be sent using RDMA write instead of eagerly. By default, eager mode is disabled </td>
       <td>Integer</td>
-      <td>Any non-negative integer, though must be <= ROUND_ROBIN_THRESHOLD. Defaults to 8KiB.
+      <td>Default: -1, indicating eager mode is disabled. Set to any non-negative integer <= ROUND_ROBIN_THRESHOLD will enable eager mode.
       </td>
    </tr>
    <tr>
