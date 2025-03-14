@@ -185,6 +185,13 @@
       <td>Boolean</td>
       <td>0/1 (Default: 0)</td>
    </tr>
+   <tr>
+      <td><code>OFI_NCCL_EARLY_COMPLETION</code></td>
+      <td>If zero, disable receive request early completion.
+      If non-zero, receiver side marks request completion immediately after CTRL message send completion and does not wait for RDMA write operation completion By default, it depends on provider's data progress model, if FI_PROGRESS_AUTO, early completion is enabled. Otherwise, disabled </td>
+      <td>Integer</td>
+      <td>Default: -1</td>
+   </tr>
 </table>
 
 Note: Similar to NCCL or Libfabric, the plugin dynamically loads CUDA dependencies at runtime, specifically `libcuda.so`.  Like NCCL and
