@@ -84,7 +84,7 @@
       initialization fail since RDMA protocol control messages
       shall not be multiplexed.</td>
       <td>Integer</td>
-      <td>Default: 256KiB</td>
+      <td>Default: 128KiB</td>
    </tr>
    <tr>
       <td><code>OFI_NCCL_NET_LATENCY</code></td>
