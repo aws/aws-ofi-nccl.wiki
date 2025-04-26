@@ -29,7 +29,7 @@
       <td><code>OFI_NCCL_DISABLE_DMABUF</code></td>
       <td>Disable DMABUF Support</td>
       <td>Boolean</td>
-      <td>0/1 (Default 1)</td>
+      <td>0/1 (Default 0)</td>
    </tr>
    <tr>
       <td><code>OFI_NCCL_NIC_DUP_CONNS</code></td>
