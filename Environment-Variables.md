@@ -192,6 +192,13 @@
       <td>Integer</td>
       <td>Default: -1</td>
    </tr>
+   <tr>
+      <td><code>OFI_NCCL_FORCE_NUM_RAILS</code></td>
+      <td>Number of rails that the rdma transport should build. If the number of rails is more than the number of NICs, then the number of rails must be a multiple of the number of NICs. If set to 0, the rdma transport will allow heterogenous groupings of network interfaces across devices. </td>
+      <td>Integer</td>
+      <td>Any non-negative integer. Defaults to 0.
+      </td>
+   </tr>
 </table>
 
 Note: Similar to NCCL or Libfabric, the plugin dynamically loads CUDA dependencies at runtime, specifically `libcuda.so`.  Like NCCL and
