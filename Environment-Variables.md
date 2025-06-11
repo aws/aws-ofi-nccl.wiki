@@ -156,21 +156,6 @@
       <td>0/1 (Default: 0)</td>
    </tr>
    <tr>
-      <td><code>OFI_NCCL_RDMA_MIN_POSTED_BOUNCE_BUFFERS</code></td>
-      <td>Minimum bounce buffers posted per endpoint. The plugin will attempt to post more
-      bounce buffers if we dip below this threshold, allocating new bounce buffers if
-      needed.</td>
-      <td>Integer</td>
-      <td>Default: 64</td>
-   </tr>
-   <tr>
-      <td><code>OFI_NCCL_RDMA_MAX_POSTED_BOUNCE_BUFFERS</code></td>
-      <td>Maximum bounce buffers posted per endpoint. The plugin will not attempt to post
-      more bounce buffers if it reaches this threshold.</td>
-      <td>Integer</td>
-      <td>Default: 128</td>
-   </tr>
-   <tr>
       <td><code>OFI_NCCL_ERRORCHECK_MUTEX</code></td>
       <td>If non-zero, fail if a thread attempts to relock a mutex that it has already
       locked (used for debug).</td>
@@ -199,11 +184,77 @@
       <td>Any non-negative integer. Defaults to 0.
       </td>
    </tr>
+   <tr>
+      <td><code>OFI_NCCL_CQ_SIZE</code></td>
+      <td>Completion queue length requested from Libfabric. Defaults to 12,288 entries based on a historical guess. Needs to be set to at least <code>num_communicators * (OFI_NCCL_RDMA_MAX_POSTED_EAGER_BUFFERS + (NCCL_MAX_REQUESTS * 2)) + OFI_NCCL_RDMA_MAX_POSTED_CONROL_BUFFERS</code> to avoid CQ overflows or receiver not ready errors due to CQ exhaustion.</td>
+      <td>Integer</td>
+      <td>Default: 12288</td>
+   </tr>
+   <tr>
+      <td><code>OFI_NCCL_SCHED_MAX_SMALL_RR_SIZE</code></td>
+      <td>The RDMA transport round robin scheduler has two round robin counts, for small (likely control) and medium (likely data) messages. Small messages are always handled with a single transmission on the current small message round-robin rail. Medium messages are striped across multiple rails if their size is greater than OFI_NCCL_MIN_STRIPE_SIZE, otherwise they are also sent in one transmission on the current medium message round-robin rail. This parameter moves the threshold for the maximum "small" message size. Messages with the exact size as the threshold value are considered medium messages.</td>
+      <td>Integer</td>
+      <td>Default: 64</td>
+   </tr>
+   <tr>
+      <td><code>OFI_NCCL_RDMA_MIN_POSTED_EAGER_BUFFERS</code></td>
+      <td>Minimum eager rx buffers posted per endpoint. The plugin will attempt to post more eager rx buffers if we dip below this threshold, allocating eager new rx buffers if needed.</td>
+      <td>Integer</td>
+      <td>Default: 64</td>
+   </tr>
+   <tr>
+      <td><code>OFI_NCCL_RDMA_MAX_POSTED_EAGER_BUFFERS</code></td>
+      <td>Maximum eager rx buffers posted per endpoint. The plugin will not attempt to post more eager rx buffers if we reach this threshold, returning available eager rx buffers to the free list if needed.</td>
+      <td>Integer</td>
+      <td>Default: 128</td>
+   </tr>
+   <tr>
+      <td><code>OFI_NCCL_RDMA_MIN_POSTED_CONTROL_BUFFERS</code></td>
+      <td>Minimum control rx buffers posted per endpoint. The plugin will attempt to post more control rx buffers if we dip below this threshold, allocating new control rx buffers if needed.</td>
+      <td>Integer</td>
+      <td>Default: 1920</td>
+   </tr>
+   <tr>
+      <td><code>OFI_NCCL_RDMA_MAX_POSTED_CONTROL_BUFFERS</code></td>
+      <td>Maximum control rx buffers posted per endpoint. The plugin will not attempt to post more control rx buffers if we reach this threshold, returning available control rx buffers to the free list if needed.</td>
+      <td>Integer</td>
+      <td>Default: 2048</td>
+   </tr>
+   <tr>
+      <td><code>OFI_NCCL_RR_CTRL_MSG</code></td>
+      <td>Whether to spread control messages across multiple rails in round robin fashion or send it consistently on one rail.</td>
+      <td>Boolean</td>
+      <td>0/1 (Default: 1)</td>
+   </tr>
 </table>
 
 Note: Similar to NCCL or Libfabric, the plugin dynamically loads CUDA dependencies at runtime, specifically `libcuda.so`.  Like NCCL and
 Libfabric, the plugin does not find CUDA libraries with the `CUDA_HOME` environment variable.  `dlopen()` will use the `LD_LIBRARY_PATH` environment variable and then your system's default search path to find `libcuda.so`.  We do this to match NCCL and Libfabric behaviors so that all three components find the same CUDA installation.
 
+### Deprecated OFI NCCL plugin Runtime Configurations
+<table>
+   <thead>
+      <th>Parameter</th>
+      <th>Description</th>
+      <th>Deprecated Since</th>
+      <th>Type</th>
+      <th>Accepted Value</th>
+   </thead>
+   <tr>
+      <td><code>OFI_NCCL_RDMA_MIN_POSTED_BOUNCE_BUFFERS</code></td>
+      <td>Deprecated value for the minimum number of rx buffers posted to be used by both eager and control messages. RDMA transport plugin initialization will fail if set. </td>
+      <td>1.15.0</td>
+      <td>Integer</td>
+      <td>Default: -1 (unset default)</td>
+   </tr>
+   <tr>
+      <td><code>OFI_NCCL_RDMA_MAX_POSTED_BOUNCE_BUFFERS</code></td>
+      <td>Deprecated value for the maximum number of rx buffers posted to be used by both eager and control messages. RDMA transport plugin initialization will fail if set. </td>
+      <td>1.15.0</td>
+      <td>Integer</td>
+      <td>Default: -1 (unset default)</td>
+   </tr>
+</table>
 
 ## Libfabric Runtime Configurations for EFA
 
