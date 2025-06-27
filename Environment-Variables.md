@@ -60,19 +60,9 @@
    </tr>
    <tr>
       <td><code>OFI_NCCL_PROTOCOL</code></td>
-      <td>Protocol to use for implementing send/recv operations.
-      Default is `SENDRECV`, which uses the Libfabric tagged send/recv
-      interface.  This implementation will give the best performance
-      on hardware that implements tagged sends natively, and likely
-      most Libfabric implementations that include an eager send
-      optimization for GPU buffers.  The other valid option is `RDMA`,
-      which implements a sender-managed receive queue using RDMA write
-      operations and supports multi-rail channels per GPU.  The `RDMA`
-      protocol is likely to work better than `SENDRECV` on networks that
-      do not have an eager optimization or that have multiple NICs per
-      GPU.</td>
+      <td>Protocol to use for send/recv operations. Valid options are SENDRECV and RDMA. Default to a nonsense name, as protocol selection is based on rail config and system support. The SENDRECV implementation uses the Libfabric tagged send/recv interface and will give the best performance on hardware that implements tagged sends natively, and likely most Libfabric implementations that include an eager send optimization for GPU buffers. The RDMA option implements a sender-managed receive queue using RDMA write operations and supports multi-rail channels per GPU. The RDMA protocol is likely to work better than SENDRECV on networks that do not have an eager optimization or that have multiple NICs per GPU.</td>
       <td>String</td>
-      <td>Default: SENDRECV</td>
+      <td>Default: default</td>
    </tr>
    <tr>
       <td><code>OFI_NCCL_MIN_STRIPE_SIZE</code></td>
@@ -89,10 +79,8 @@
    <tr>
       <td><code>OFI_NCCL_NET_LATENCY</code></td>
       <td>Internode network latency in us reported to NCCL.</td>
-      <td>Integer</td>
-      <td>Any non-negative integer. Defaults to 0, unless the configured
-      platform sets a specific value.
-      </td>
+      <td>Float</td>
+      <td>Any non-negative float value. Default: 0.0</td>
    </tr>
    <tr>
       <td><code>OFI_NCCL_EAGER_MAX_SIZE</code></td>
@@ -225,6 +213,18 @@
       <td>Whether to spread control messages across multiple rails in round robin fashion or send it consistently on one rail.</td>
       <td>Boolean</td>
       <td>0/1 (Default: 1)</td>
+   </tr>
+   <tr>
+      <td><code>OFI_NCCL_CM_NUM_RX_BUFFERS</code></td>
+      <td>Number of RX buffers to post for the connection manager endpoint (for connection establishment). Posting buffers will use more memory, but may make connection establishment complete more quickly, especially with large numbers of ranks.</td>
+      <td>Integer</td>
+      <td>Default: 32</td>
+   </tr>
+   <tr>
+      <td><code>OFI_NCCL_DISABLE_CLOSE_MESSAGE</code></td>
+      <td>The close message was intended to enable a future optimization to the plugin's eager protocol (not yet implemented) where sender will not wait to receive a control message from receiver before marking a send complete. Instead, sender waits for a close message when the communicator is closed, indicating it is safe to close the communicator resources. During testing of fault-tolerance (NCCL restart after abort), situations were found where the plugin hangs while waiting for a close message, specifically when some ranks enter an abort state (due to having inflight requests) and some don't. Until there is a long-term fix for this, the close message is disabled by default.</td>
+      <td>Boolean</td>
+      <td>0/1  (Default: 1)</td>
    </tr>
 </table>
 
