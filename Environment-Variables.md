@@ -226,6 +226,12 @@
       <td>Boolean</td>
       <td>0/1  (Default: 1)</td>
    </tr>
+   <tr>
+      <td><code>OFI_NCCL_SKIP_NICS_WITHOUT_ACCEL_AT_SAME_PCI_LEVEL </code></td>
+      <td>Skip nics that do not have an accelerator at the same pci level. By default it is set to false for all platforms except for GB200 for which it is set to true.</td>
+      <td>Boolean</td>
+      <td>0/1  (Default: 0)</td>
+   </tr>
 </table>
 
 Note: Similar to NCCL or Libfabric, the plugin dynamically loads CUDA dependencies at runtime, specifically `libcuda.so`.  Like NCCL and
