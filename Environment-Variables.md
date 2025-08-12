@@ -118,9 +118,9 @@
    </tr>
    <tr>
       <td><code>OFI_NCCL_DOMAIN_PER_THREAD</code></td>
-      <td>By default, the plugin creates one Libfabric domain per process. On AWS Tranium
-      instances, it creates one domain per thread instead. This variable can override the
-      default behavior.</td>
+      <td>By default, the plugin creates one Libfabric domain per process. On AWS instances,
+      it creates one domain per thread instead. This variable can override the default
+      behavior.</td>
       <td>Integer</td>
       <td>default:</br>-1 (unset default): use the platform-specific configuration.
       </br>0: Allocate one domain per process</br>1: Allocate one domain per thread
