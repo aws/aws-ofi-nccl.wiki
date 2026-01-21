@@ -117,16 +117,6 @@
       <td>0/1 (Default: 0)</td>
    </tr>
    <tr>
-      <td><code>OFI_NCCL_DOMAIN_PER_THREAD</code></td>
-      <td>By default, the plugin creates one Libfabric domain per process. On AWS instances,
-      it creates one domain per thread instead. This variable can override the default
-      behavior.</td>
-      <td>Integer</td>
-      <td>default:</br>-1 (unset default): use the platform-specific configuration.
-      </br>0: Allocate one domain per process</br>1: Allocate one domain per thread
-</td>
-   </tr>
-   <tr>
       <td><code>OFI_NCCL_DISABLE_NATIVE_RDMA_CHECK</code></td>
       <td>On AWS platforms the plugin checks for native RDMA write support when using the
       RDMA protocol. This variable can disable this check to allow using the RDMA protocol
