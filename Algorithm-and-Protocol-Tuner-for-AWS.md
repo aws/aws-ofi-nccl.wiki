@@ -4,13 +4,7 @@ NCCL uses a combination of empirically derived costs for different aspects of da
 
 The `nccl_ofi_tuner` component replaces NCCL's internal tuning mechanism with a custom tuner that uses a region-based approach to choose the best algorithm and protocol for a certain combination of number of nodes, number of ranks and data size. For each algorithm and protocol combination the tuner has a set of vertices defining a 2-D polygonal region in the (data size, number of ranks) space where that combination should be preferred (according to experimental results). When the tuner is queried with a certain data size and number of ranks, it considers (data size, number of ranks) as a point in the 2-D space and runs a ray-tracing algorithm to find the region that includes that point (and thus the algorithm and protocol combination to select). Regions are allowed to overlap and the tuner chooses the first one that is found to include the requested point, so regions are scanned in a specific order to check preferred regions first. Additionally, different values of number of ranks per node have different sets of regions. If a tuner query finds no region that includes the requested inputs, NCCL will fall back to his original internal tuner.
 
-With NCCL v2.20.3 and newer, the tuner can be loaded by setting the following environment variable:
-
-```
-NCCL_TUNER_PLUGIN=$PATH_TO_AWS_OFI_NCCL_PLUGIN_INSTALL/lib/libnccl-ofi-tuner.so
-```
-
-To confirm if the tuner has been loaded, enable the tuner logging:
+Since plugin version 1.16.0, the tuner will be loaded by default on AWS platforms. To confirm if the tuner has been loaded, enable the tuner logging:
 
 ```
 NCCL_DEBUG_SUBSYS=INIT,TUNING
