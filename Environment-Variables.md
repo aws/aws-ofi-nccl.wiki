@@ -141,14 +141,6 @@
       <td>Default:</br>1 if debugging is enabled,</br>0 otherwise</td>
    </tr>
    <tr>
-      <td><code>OFI_NCCL_ENDPOINT_PER_COMM</code></td>
-      <td>If zero, create a Libfabric endpoint per domain, shared across all communicators.
-      If non-zero, create different endpoints for receive communicators connected to the
-      same source endpoint, while using a shared completion queue.</td>
-      <td>Boolean</td>
-      <td>0/1 (Default: 0)</td>
-   </tr>
-   <tr>
       <td><code>OFI_NCCL_EARLY_COMPLETION</code></td>
       <td>If zero, disable receive request early completion.
       If non-zero, receiver side marks request completion immediately after CTRL message send completion and does not wait for RDMA write operation completion By default, it depends on provider's data progress model, if FI_PROGRESS_AUTO, early completion is enabled. Otherwise, disabled </td>
@@ -233,22 +225,33 @@ Libfabric, the plugin does not find CUDA libraries with the `CUDA_HOME` environm
       <th>Parameter</th>
       <th>Description</th>
       <th>Deprecated Since</th>
+      <th>Removed Since</th>
       <th>Type</th>
       <th>Accepted Value</th>
    </thead>
    <tr>
       <td><code>OFI_NCCL_RDMA_MIN_POSTED_BOUNCE_BUFFERS</code></td>
-      <td>Deprecated value for the minimum number of rx buffers posted to be used by both eager and control messages. RDMA transport plugin initialization will fail if set. </td>
+      <td>Deprecated value for the minimum number of rx buffers posted to be used by both eager and control messages. Please use <code>OFI_NCCL_RDMA_MIN_POSTED_CONTROL_BUFFERS</code> or <code>OFI_NCCL_RDMA_MIN_POSTED_EAGER_BUFFERS</code>. RDMA transport plugin initialization will fail if set.</td>
       <td>1.15.0</td>
+      <td>1.19.0</td>
       <td>Integer</td>
       <td>Default: -1 (unset default)</td>
    </tr>
    <tr>
       <td><code>OFI_NCCL_RDMA_MAX_POSTED_BOUNCE_BUFFERS</code></td>
-      <td>Deprecated value for the maximum number of rx buffers posted to be used by both eager and control messages. RDMA transport plugin initialization will fail if set. </td>
+      <td>Deprecated value for the maximum number of rx buffers posted to be used by both eager and control messages. Please use <code>OFI_NCCL_RDMA_MAX_POSTED_CONTROL_BUFFERS</code> or <code>OFI_NCCL_RDMA_MAX_POSTED_EAGER_BUFFERS</code>. RDMA transport plugin initialization will fail if set.</td>
       <td>1.15.0</td>
+      <td>1.19.0</td>
       <td>Integer</td>
       <td>Default: -1 (unset default)</td>
+   </tr>
+   <tr>
+      <td><code>OFI_NCCL_ENDPOINT_PER_COMM</code></td>
+      <td>Endpoint per comm support has been removed. This option is ignored if set.</td>
+      <td>1.19.0</td>
+      <td></td>
+      <td>Boolean</td>
+      <td>0/1 (Default: 0)</td>
    </tr>
 </table>
 
