@@ -88,6 +88,7 @@
       this limit will always be sent using RDMA write instead of eagerly. By default, eager mode is enabled </td>
       <td>Integer</td>
       <td>Default: 8192, indicating eager mode is enabled. Setting to any non-negative integer <= ROUND_ROBIN_THRESHOLD will limit eager mode to only messages with size less than OFI_NCCL_EAGER_MAX_SIZE. Setting to -1 will disable eager mode.
+      <br><br><strong>v1.20.0 change:</strong> Multi-receive is now always enabled regardless of this setting. Previously, setting this to -1 was required to enable multi-receive support. The eager send size is now auto-detected based on libfabric provider capabilities.
       </td>
    </tr>
    <tr>
