@@ -85,9 +85,10 @@
    <tr>
       <td><code>OFI_NCCL_EAGER_MAX_SIZE</code></td>
       <td>Eager message size limit when using RDMA protocol. Message sizes greater than
-      this limit will always be sent using RDMA write instead of eagerly. By default, eager mode is enabled </td>
+      this limit will always be sent using RDMA write instead of eagerly. By default, eager mode is disabled </td>
       <td>Integer</td>
-      <td>Default: 8192, indicating eager mode is enabled. Setting to any non-negative integer <= ROUND_ROBIN_THRESHOLD will limit eager mode to only messages with size less than OFI_NCCL_EAGER_MAX_SIZE. Setting to -1 will disable eager mode.
+      <td>Default: -1, indicating eager mode is disabled. Setting to any non-negative integer <= ROUND_ROBIN_THRESHOLD, like 8192, will enable eager mode, and limit eager mode to only messages with size less than OFI_NCCL_EAGER_MAX_SIZE.
+      <br><br><strong>v1.22.0 change:</strong> Default changed from 8192 to -1, disabling the eager message path by default.
       <br><br><strong>v1.20.0 change:</strong> Multi-receive is now always enabled regardless of this setting. Previously, setting this to -1 was required to enable multi-receive support. The eager send size is now auto-detected based on libfabric provider capabilities.
       </td>
    </tr>
