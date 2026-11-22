@@ -216,6 +216,12 @@
       <td>Boolean</td>
       <td>0/1  (Default: 0)</td>
    </tr>
+   <tr>
+      <td><code>OFI_NCCL_PCI_RELAXED_ORDERING</code></td>
+      <td>Controls PCIe relaxed ordering on EFA data memory registrations. When enabled, the plugin requests <code>FI_EFA_MR_RELAXED_ORDERING</code> on send, receive, and internal buffers, which can improve inbound-write throughput. The flag takes effect only with the EFA provider and a libfabric that supports <code>FI_EFA_MR_RELAXED_ORDERING</code>.</td>
+      <td>Boolean</td>
+      <td>0/1  (Default: 1)</td>
+   </tr>
 </table>
 
 Note: Similar to NCCL or Libfabric, the plugin dynamically loads CUDA dependencies at runtime, specifically `libcuda.so`.  Like NCCL and
