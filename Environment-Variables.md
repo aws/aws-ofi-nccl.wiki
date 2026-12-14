@@ -74,7 +74,7 @@
       initialization fail since RDMA protocol control messages
       shall not be multiplexed.</td>
       <td>Integer</td>
-      <td>Default: 128KiB</td>
+      <td>Default: 128KiB (512KiB on p7-verarubin and p7n-verarubin instances, since v1.23.1)</td>
    </tr>
    <tr>
       <td><code>OFI_NCCL_NET_LATENCY</code></td>
